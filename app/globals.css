@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0.15rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.35rem;
+}
+
+:root { color-scheme: dark; --background: oklch(0.12 0.025 230); --foreground: oklch(0.95 0.015 205); --card: oklch(0.16 0.03 230); --card-foreground: oklch(0.95 0.015 205); --popover: oklch(0.16 0.03 230); --popover-foreground: oklch(0.95 0.015 205); --primary: oklch(0.72 0.19 255); --primary-foreground: oklch(0.98 0.01 250); --secondary: oklch(0.2 0.04 250); --secondary-foreground: oklch(0.95 0.015 205); --muted: oklch(0.21 0.035 230); --muted-foreground: oklch(0.66 0.035 210); --accent: oklch(0.21 0.035 230); --accent-foreground: oklch(0.95 0.015 205); --border: oklch(0.95 0.02 205 / 14%); --input: oklch(0.95 0.02 205 / 18%); --ring: oklch(0.82 0.18 155); }
+
+* { @apply border-border outline-ring/50; }
+html { scroll-behavior: smooth; background: var(--background); }
+body { @apply bg-background text-foreground font-sans; background-image: linear-gradient(oklch(0.98 0.01 250 / 3%) 1px, transparent 1px), linear-gradient(90deg, oklch(0.98 0.01 250 / 3%) 1px, transparent 1px); background-size: 48px 48px; }
+.hero-section { isolation: isolate; }
+.hero-section::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 78%, transparent) 48%, transparent 100%), url('/images/hero-code-blue.png') center right / cover no-repeat; opacity: .82; }
+.hero-section::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent 65%, var(--background) 100%); }
+[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } [data-reveal] { opacity: 1; transform: none; } }
+::selection { background: var(--primary); color: var(--primary-foreground); }
+a, button { -webkit-tap-highlight-color: transparent; }
